@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mother-earth: #513229;
+    --lucky-dice: #F4F1E2;
+    --something-blue: #D8EBF9;
+    --the-bay: #FCE6B7;
+    --walking-vinnie: #D7D4B1;
+
+    --paper-shadow: 0 10px 25px -5px rgba(81, 50, 41, 0.25), 0 8px 10px -6px rgba(81, 50, 41, 0.2);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--lucky-dice);
+    color: var(--mother-earth);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Prevent drag/saving on all images */
+  img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
+  }
+
+  /* Privacy protection blur on focus loss */
+  body.protection-blur {
+    filter: blur(25px);
+    transition: filter 0.15s ease;
+  }
+
+  /* Print protection: Hide all contents when print dialog is invoked */
+  @media print {
+    html, body {
+      display: none !important;
+      visibility: hidden !important;
+    }
+  }
+
+  code, pre, .font-mono {
+    font-family: 'Fira Code', monospace;
+  }
+
+  .font-handwriting {
+    font-family: 'Caveat', cursive;
+  }
+}
+
+/* Custom scrollbar styled with the theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F1E2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D7D4B1;
+  border-radius: 4px;
+  border: 2px solid #F4F1E2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #513229;
+}

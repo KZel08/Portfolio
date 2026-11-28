@@ -1,0 +1,12 @@
+{
+  "name": "kunal-os",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "server": "tsx server/index.ts",
+    "start": "tsx server/index.ts",
+    "test": "node --test"
+  }
+}
