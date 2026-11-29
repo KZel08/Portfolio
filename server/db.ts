@@ -1,8 +1,15 @@
 import Database from 'better-sqlite3';
-import path from 'path';
+import path from 'node:path';
+import { mkdirSync } from 'node:fs';
 import bcrypt from 'bcryptjs';
 
-const dbPath = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'kunal_os.db');
+const dbPath =
+  process.env.DATABASE_PATH ||
+  path.join(process.cwd(), 'data', 'kunal_os.db');
+
+// Ensure the database directory exists
+mkdirSync(path.dirname(dbPath), { recursive: true });
+
 export const db = new Database(dbPath);
 
 // Enable WAL mode for high concurrency & performance

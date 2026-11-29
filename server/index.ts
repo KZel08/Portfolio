@@ -1,4 +1,6 @@
+import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
+import path from 'node:path';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -7,9 +9,6 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { db, initDatabase } from './db.js';
-import dotenv from 'dotenv';
-
-dotenv.config();
 
 // Initialize database schema and seeds
 initDatabase();
@@ -347,6 +346,22 @@ app.post('/api/contact', contactLimiter, (req, res) => {
 app.get('/api/contact/messages', requireAuth, (req, res) => {
   const messages = db.prepare('SELECT * FROM contact_messages ORDER BY created_at DESC').all();
   res.json(messages);
+});
+
+// Serve the production frontend
+const distPath = path.resolve(process.cwd(), 'dist');
+
+app.use(express.static(distPath));
+
+// React Router fallback — serve index.html for frontend routes
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  res.sendFile(path.join(distPath, 'index.html'), (err) => {
+    if (err) next(err);
+  });
 });
 
 // Centralized error handler
